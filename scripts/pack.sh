@@ -4,18 +4,19 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION="$(node -p "require('$ROOT/manifest.json').version")"
 DIST="$ROOT/dist"
-STAGE="$(mktemp -d "$DIST/stage.XXXXXX")"
 NAME="clash-proxy-extension-${VERSION}"
 CHROME_DIR="$DIST/chrome"
 EDGE_DIR="$DIST/edge"
 CRX_DIR="$DIST/crx"
+
+mkdir -p "$DIST" "$CHROME_DIR" "$EDGE_DIR" "$CRX_DIR"
+STAGE="$(mktemp -d "$DIST/stage.XXXXXX")"
 
 cleanup() {
   rm -rf "$STAGE"
 }
 trap cleanup EXIT
 
-mkdir -p "$DIST" "$CHROME_DIR" "$EDGE_DIR" "$CRX_DIR"
 rm -f "$CHROME_DIR/$NAME.zip" "$EDGE_DIR/$NAME.zip" "$CRX_DIR/$NAME.crx"
 
 cd "$STAGE"

@@ -34,7 +34,9 @@ cp "$ROOT/icons/icon16.png" \
   "$ROOT/icons/icon128.png" \
   icons/
 
-zip -q -X "$CHROME_DIR/$NAME.zip" \
+find "$STAGE" -exec env TZ=UTC touch -t 202601010000 {} +
+
+TZ=UTC zip -q -X "$CHROME_DIR/$NAME.zip" \
   manifest.json \
   background.js \
   shared.js \
@@ -50,18 +52,7 @@ cp "$CHROME_DIR/$NAME.zip" "$EDGE_DIR/$NAME.zip"
 node "$ROOT/scripts/build-crx.mjs" "$CHROME_DIR/$NAME.zip" "$CRX_DIR/$NAME.crx"
 node "$ROOT/scripts/verify-crx.mjs" "$CRX_DIR/$NAME.crx"
 
-cd "$DIST"
-if command -v shasum >/dev/null 2>&1; then
-  shasum -a 256 \
-    "chrome/$NAME.zip" \
-    "edge/$NAME.zip" \
-    "crx/$NAME.crx" > SHA256SUMS
-else
-  sha256sum \
-    "chrome/$NAME.zip" \
-    "edge/$NAME.zip" \
-    "crx/$NAME.crx" > SHA256SUMS
-fi
+node "$ROOT/scripts/checksums.mjs" >/dev/null
 
 echo "Chrome ZIP: $CHROME_DIR/$NAME.zip"
 echo "Edge ZIP:   $EDGE_DIR/$NAME.zip"

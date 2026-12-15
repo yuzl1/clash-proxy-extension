@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clash 全局代理</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" width="38" height="38" alt="">
+        <div>
+          <h1>Clash 代理</h1>
+          <p>Chrome / Edge 浏览器全局</p>
+        </div>
+      </div>
+      <span id="statusPill" class="status-pill" data-tone="loading">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusPillText">读取中</span>
+      </span>
+    </header>
+
+    <section id="powerCard" class="power-card" aria-labelledby="statusTitle">
+      <div class="power-copy">
+        <p class="eyebrow">BROWSER PROXY</p>
+        <h2 id="statusTitle">正在读取代理状态</h2>
+        <p id="statusDetail">请稍候…</p>
+      </div>
+      <button
+        id="powerToggle"
+        class="power-switch"
+        type="button"
+        role="switch"
+        aria-checked="false"
+        aria-label="开启全局代理"
+      >
+        <span class="power-track" aria-hidden="true">
+          <span class="power-knob">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M12 2v9M6.4 5.6a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </section>
+
+    <div id="notice" class="notice" role="status" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 8v5m0 3.2v.1M10.3 3.8 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p id="noticeText"></p>
+    </div>
+
+    <section class="endpoint-card" aria-label="当前代理地址">
+      <div>
+        <span class="section-label">当前代理</span>
+        <strong id="endpointPreview">127.0.0.1:7890</strong>
+      </div>
+      <span id="schemePreview" class="endpoint-tag">HTTP</span>
+    </section>
+
+    <form id="proxyForm" autocomplete="off">
+      <div class="section-heading">
+        <div>
+          <h2>连接配置</h2>
+          <p>填写 Clash 的 HTTP / Mixed 端口</p>
+        </div>
+        <span id="dirtyBadge" class="dirty-badge" hidden>未应用</span>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>协议</span>
+          <select id="scheme" name="scheme">
+            <option value="http">HTTP</option>
+            <option value="https">HTTPS</option>
+            <option value="socks4">SOCKS4</option>
+            <option value="socks5">SOCKS5</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>端口</span>
+          <input id="port" name="port" type="number" inputmode="numeric" min="1" max="65535" step="1" value="7890">
+        </label>
+        <label class="field field-wide">
+          <span>主机</span>
+          <input id="host" name="host" type="text" spellcheck="false" placeholder="127.0.0.1" value="127.0.0.1">
+        </label>
+      </div>
+
+      <label class="check-row">
+        <span>
+          <strong>绕过本地地址</strong>
+          <small>保留 localhost、127.0.0.1 与内网主机名直连</small>
+        </span>
+        <input id="bypassLocal" name="bypassLocal" type="checkbox" checked>
+      </label>
+
+      <details class="advanced">
+        <summary>高级：额外绕过规则</summary>
+        <label class="field">
+          <span>每行或逗号分隔</span>
+          <textarea id="bypassList" name="bypassList" rows="2" spellcheck="false" placeholder="*.corp.example.com, 192.168.1.10"></textarea>
+        </label>
+      </details>
+
+      <div class="form-actions">
+        <p class="hint">需先启动 Clash，并确认端口一致。</p>
+        <button id="saveButton" class="save-button" type="submit" disabled>保存配置</button>
+      </div>
+    </form>
+
+    <footer class="app-footer">
+      <span>所有网站 → 本地 Clash → 按 Clash 模式出站</span>
+      <span id="version">v1.0.0</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

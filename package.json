@@ -1,0 +1,14 @@
+{
+  "name": "clash-proxy-extension",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Chrome / Edge MV3 extension for routing all browser traffic through a local Clash proxy.",
+  "scripts": {
+    "check": "node scripts/validate.mjs",
+    "pack": "bash scripts/pack.sh",
+    "release": "npm run check && npm run store:assets && npm run pack",
+    "icons": "bash scripts/make-icons.sh",
+    "store:assets": "node scripts/render-store-assets.mjs",
+    "verify:crx": "node scripts/verify-crx.mjs"
+  }
+}

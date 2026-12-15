@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Clash 全局代理",
+  "short_name": "Clash Proxy",
+  "description": "一键将 Chrome / Edge 的全部浏览器流量交给本机 Clash 代理。",
+  "author": "yuzl",
+  "homepage_url": "https://github.com/yuzl1/clash-proxy-extension",
+  "version": "1.0.1",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "proxy",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Clash 全局代理",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

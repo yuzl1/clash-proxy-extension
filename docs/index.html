@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clash 全局代理 - Chrome / Edge 浏览器代理开关</title>
+  <meta name="description" content="一键将 Chrome / Edge 的全部浏览器流量交给本机 Clash。支持 HTTP、HTTPS、SOCKS4、SOCKS5，配置仅保存在本地。">
+  <link rel="icon" href="icon128.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <img src="icon128.png" alt="">
+        <span>Clash 全局代理</span>
+      </a>
+      <div class="nav-links">
+        <a href="#install">安装</a>
+        <a href="https://github.com/yuzl1/clash-proxy-extension">GitHub</a>
+        <a href="privacy.html">隐私政策</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow"><i></i>MANIFEST V3 · CHROME / EDGE</p>
+          <h1>一键把浏览器<br>交给 <em>Clash</em></h1>
+          <p class="lead">
+            全部网页请求发往你指定的本机代理端点，默认
+            <code>127.0.0.1:7890</code>。规则、全局还是直连，继续由 Clash 决定。
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/yuzl1/clash-proxy-extension/releases/latest">下载最新版本</a>
+            <a class="button" href="https://github.com/yuzl1/clash-proxy-extension">查看源码</a>
+            <a class="button" href="#install">安装说明</a>
+          </div>
+          <p class="note">仅接管当前浏览器配置的流量，不修改 macOS / Windows 系统代理。</p>
+        </div>
+
+        <div class="preview" aria-hidden="true">
+          <div class="preview-card">
+            <div class="preview-head">
+              <div class="preview-title">
+                <img src="icon128.png" alt="">
+                <span>Clash 代理</span>
+              </div>
+              <span class="pill">● 运行中</span>
+            </div>
+            <div class="status-card">
+              <small>BROWSER PROXY</small>
+              <h2>全局代理已开启</h2>
+              <p>浏览器请求将全部发往 127.0.0.1:7890</p>
+            </div>
+            <div class="endpoint">
+              <span>当前代理</span>
+              <strong>127.0.0.1:7890</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <article class="feature">
+          <h2>一键开关</h2>
+          <p>开启即写入浏览器代理，关闭即恢复原有设置。浏览器重启后自动恢复上次状态。</p>
+        </article>
+        <article class="feature">
+          <h2>协议齐全</h2>
+          <p>支持 HTTP、HTTPS、SOCKS4、SOCKS5，可自定义主机与端口，兼容常见 Clash 客户端。</p>
+        </article>
+        <article class="feature">
+          <h2>隐私优先</h2>
+          <p>无主机权限、无内容脚本、无统计、无远程代码。配置只保存在本机浏览器中。</p>
+        </article>
+      </section>
+
+      <section id="install" class="section">
+        <h2>本地安装</h2>
+        <p>商店审核通过前，可以使用开发者模式加载；也可以下载 Release 中的 ZIP 解压后加载。</p>
+        <div class="steps">
+          <div class="step">
+            <strong>打开扩展管理页</strong>
+            <span>Chrome 访问 <code>chrome://extensions/</code>，Edge 访问 <code>edge://extensions/</code>。</span>
+          </div>
+          <div class="step">
+            <strong>开启开发者模式</strong>
+            <span>Chrome 打开右上角「开发者模式」，Edge 打开左侧「开发人员模式」。</span>
+          </div>
+          <div class="step">
+            <strong>加载解压目录</strong>
+            <span>点击「加载已解压的扩展程序」，选择包含 <code>manifest.json</code> 的目录。</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>关于「全局」</h2>
+        <p>
+          本扩展的「全局」指当前浏览器配置下的全部网站请求，不是操作系统全局代理。
+          如果希望电脑上的其他应用也走代理，请在 Clash 中开启系统代理或 TUN 模式。
+          本扩展不会修改 Clash 的分流模式。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 yuzl · MIT License</span>
+      <span>
+        <a href="privacy.html">隐私政策</a> ·
+        <a href="https://github.com/yuzl1/clash-proxy-extension/issues">问题反馈</a>
+      </span>
+      <span>独立工具，与 Clash 项目无隶属关系。</span>
+    </footer>
+  </div>
+</body>
+</html>

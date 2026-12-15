@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 - Clash 全局代理</title>
+  <meta name="description" content="Clash 全局代理隐私政策：不收集个人数据，配置仅保存在浏览器本地。">
+  <link rel="icon" href="icon128.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <img src="icon128.png" alt="">
+        <span>Clash 全局代理</span>
+      </a>
+      <div class="nav-links">
+        <a href="./">首页</a>
+        <a href="https://github.com/yuzl1/clash-proxy-extension">GitHub</a>
+      </div>
+    </nav>
+
+    <main class="doc">
+      <h1>隐私政策</h1>
+      <p class="meta">生效日期：2026-12-15 · 适用于 Chrome 与 Microsoft Edge 版本</p>
+
+      <div class="callout">
+        <strong>摘要：</strong>本扩展不收集、不上传、不出售、不共享任何个人数据。
+        代理配置只保存在本机浏览器中。
+      </div>
+
+      <h2>1. 我们不收集个人数据</h2>
+      <p>“Clash 全局代理”（以下简称“本扩展”）不会收集、上传、出售或共享任何个人数据，包括但不限于：</p>
+      <ul>
+        <li>浏览历史、访问的网址或网页内容</li>
+        <li>搜索记录、表单内容、账号、密码或 Cookie</li>
+        <li>设备标识符、位置信息或广告标识符</li>
+        <li>崩溃报告、使用统计或遥测数据</li>
+      </ul>
+      <p>本扩展不包含分析 SDK、广告 SDK，也不加载任何远程代码。</p>
+
+      <h2>2. 仅在本机保存配置</h2>
+      <p>为了记住你的设置，本扩展使用 <code>chrome.storage.local</code> 在浏览器本地保存：</p>
+      <ul>
+        <li>代理协议（HTTP、HTTPS、SOCKS4、SOCKS5）</li>
+        <li>代理主机与端口</li>
+        <li>本地地址绕过开关</li>
+        <li>额外的绕过规则</li>
+        <li>代理开启或关闭状态</li>
+      </ul>
+      <p>这些数据只保存在当前浏览器配置中，不会发送到任何服务器。卸载扩展后，浏览器会删除这些本地数据。</p>
+
+      <h2>3. 代理流量</h2>
+      <p>
+        当你开启本扩展时，浏览器会把网络请求发送到你指定的代理端点，默认是
+        <code>127.0.0.1:7890</code>。该端点通常由你自行安装的 Clash 或兼容代理软件提供。
+      </p>
+      <p>
+        本扩展只负责写入和清除浏览器代理设置。它不记录、不解析、不修改、不上传经过代理的流量。
+        代理软件如何处理流量，取决于该软件自身的配置和隐私政策。
+      </p>
+
+      <h2>4. 权限用途</h2>
+      <ul>
+        <li><code>proxy</code>：设置或清除浏览器的固定代理配置。</li>
+        <li><code>storage</code>：在本机保存代理地址、绕过规则和开关状态。</li>
+      </ul>
+      <p>本扩展不申请主机权限，不注入网页脚本，不读取网页 DOM。</p>
+
+      <h2>5. 第三方服务</h2>
+      <p>本扩展不连接任何第三方分析、广告或数据服务，也不使用 Google API 或 Google 用户数据。</p>
+
+      <h2>6. 数据出售与共享</h2>
+      <p>本扩展不出售、出租或共享用户数据。</p>
+
+      <h2>7. 政策变更</h2>
+      <p>如果本政策发生变更，更新后的版本会发布在本页面，并修改页面顶部的生效日期。</p>
+
+      <h2>8. 联系方式</h2>
+      <p>
+        如有隐私相关问题，请通过
+        <a href="https://github.com/yuzl1/clash-proxy-extension/issues">GitHub Issues</a>
+        联系。
+      </p>
+
+      <h2>English Summary</h2>
+      <p>
+        Clash Global Proxy does not collect, upload, sell, or share personal data.
+        It does not access browsing history, page content, search queries, credentials,
+        cookies, device identifiers, location data, or advertising identifiers.
+        It contains no analytics, advertising SDKs, telemetry, or remote code.
+      </p>
+      <p>
+        The extension stores only the proxy scheme, host, port, bypass rules, and
+        on/off preference in <code>chrome.storage.local</code>. This data stays in the
+        current browser profile and is not transmitted to any server.
+      </p>
+      <p>
+        When enabled, browser requests are sent to the user-selected proxy endpoint,
+        by default <code>127.0.0.1:7890</code>. The extension does not inspect, log,
+        modify, or upload proxied traffic. It requests no host permissions and does
+        not use Google APIs or Google user data.
+      </p>
+      <p>
+        Contact:
+        <a href="https://github.com/yuzl1/clash-proxy-extension/issues">GitHub Issues</a>.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 yuzl · MIT License</span>
+      <span><a href="./">返回首页</a></span>
+    </footer>
+  </div>
+</body>
+</html>
